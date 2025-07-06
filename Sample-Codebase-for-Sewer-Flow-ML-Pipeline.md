@@ -26,6 +26,7 @@ Perfect! Here's what I’ve packaged for you:
 
 📦 Sewer Flow ML Pipeline – Hybrid Setup (ZIP Package)
 ✅ Included in the ZIP:
+
 ml-pipeline/
 ├── ansible/
 │   ├── inventory/
@@ -45,13 +46,13 @@ ml-pipeline/
 │   └── client.py
 ├── docker-compose.override.yml
 └── README.md
+
 🔧 Highlights
+
 🧠 lstm_forecast.py
-A minimal LSTM model for time-series forecasting
-
-Designed to work with 5-minute interval sewer flow data
-
-Easily extendable for seasonal decomposition or anomaly detection
+* A minimal LSTM model for time-series forecasting
+* Designed to work with 5-minute interval sewer flow data
+* Easily extendable for seasonal decomposition or anomaly detection
 
 🐳 Dockerfile
 Lightweight Python 3.10 image
@@ -188,6 +189,7 @@ python
 features = ['flow_lps', 'rainfall_mm', 'rain_1h', 'rain_3h', 'rain_6h', 'hour', 'dayofweek', 'month']
 scaled = scaler.fit_transform(df[features])
 2️⃣ Export Predictions to CSV
+
 After plotting, add:
 
 python
@@ -220,12 +222,15 @@ RUN pip install fastapi uvicorn
 
 # Run API server
 CMD ["uvicorn", "models.api_server:app", "--host", "0.0.0.0", "--port", "5000"]
+
 4️⃣ Update Ansible Playbook (Optional)
+
 In deploy_ml_container.yml, expose port 5000:
 
 yaml
 ports:
   - "5000:5000"
+
 🧪 Test It!
 Once deployed, test it from your RKLlama client or browser:
 
