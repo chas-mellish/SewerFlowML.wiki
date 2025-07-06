@@ -84,6 +84,7 @@ Ansible Docker Collection Docs | Official module documentation
 [1github.com](https://github.com/geerlingguy/ansible-role-docker)
 
 [2docs.ansible.com](https://docs.ansible.com/ansible/latest/collections/community/docker/index.html)
+https://docs.ansible.com/ansible/latest/collections/community/docker/index.html
 
 [3github.com](https://github.com/geerlingguy/ansible-for-devops)
 
