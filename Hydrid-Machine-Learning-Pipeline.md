@@ -81,6 +81,8 @@ gjrtimmer/ansible-playground-docker | Minimal Ansible + Docker playground
 LinuxBuz Docker + Ansible Guide | Step-by-step Docker container creation
 Ansible Docker Collection Docs | Official module documentation
 
+[1github.com](https://github.com/geerlingguy/ansible-role-docker)[2docs.ansible.com](https://docs.ansible.com/ansible/latest/collections/community/docker/index.html)[3github.com](https://github.com/geerlingguy/ansible-for-devops)[4github.com](https://github.com/gjrtimmer/ansible-playground-docker)[5linuxbuz.com](https://linuxbuz.com/devops/how-to-create-docker-containers-with-ansible)
+
 <!--EndFragment-->
 </body>
 </html>
