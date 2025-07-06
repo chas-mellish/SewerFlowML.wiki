@@ -71,29 +71,15 @@ Deploy the ML container
 Train or retrain models on demand
 
 🧩 docker-compose.override.yml
-Optional override to integrate with your existing RKLlama stack
+* Optional override to integrate with your existing RKLlama stack
+* Mounts the model and data volumes for shared access
+* Edit cluster.ini with your Turing Pi node IPs
+* Run ansible-playbook install_docker.yml to prep the nodes
+* Deploy the container with deploy_ml_container.yml
+* Use client.py to test inference via RKLlama
+* Would you like help customizing the LSTM model for your actual dataset next?
 
-Mounts the model and data volumes for shared access
-
-📥 Download the ZIP
-Here’s your ready-to-use ZIP file:
-
-👉 Download ml-pipeline.zip
-
-Once you’ve unzipped it, you can:
-
-Edit cluster.ini with your Turing Pi node IPs
-
-Run ansible-playbook install_docker.yml to prep the nodes
-
-Deploy the container with deploy_ml_container.yml
-
-Use client.py to test inference via RKLlama
-
-Would you like help customizing the LSTM model for your actual dataset next?
-
-Yes that be wonderful
-Awesome, Francis! Let’s customize the LSTM model to suit your 20 years of 5-minute sewer flow data for inflow and infiltration (I&I) analysis and seasonal forecasting.
+Customize the LSTM model to suit 20 years of 5-minute sewer flow data for inflow and infiltration (I&I) analysis and seasonal forecasting.
 
 🧠 Step-by-Step: Customizing the LSTM Model
 1️⃣ Understand Your Data
@@ -104,11 +90,9 @@ timestamp,flow_lps,rainfall_mm
 2005-01-01 00:00:00,12.3,0.0
 2005-01-01 00:05:00,13.1,0.0
 ...
-flow_lps: sewer flow in liters per second
-
-rainfall_mm: rainfall in millimeters
-
-timestamp: datetime index
+* flow_lps:  sewer flow in liters per second
+* rainfall_mm: rainfall in millimeters
+* timestamp: datetime index
 
 2️⃣ Preprocessing for LSTM
 Update models/lstm_forecast.py with:
@@ -169,38 +153,25 @@ plt.plot(y_pred_rescaled[:500], label='Predicted')
 plt.legend()
 plt.title("Sewer Flow Forecast (LPS)")
 plt.show()
+
 3️⃣ Model Improvements (Optional)
-Add lagged rainfall features (e.g., rainfall over past 1h, 3h, 6h)
-
-Use seasonal decomposition (e.g., STL) to isolate trends
-
-Try Bidirectional LSTM or GRU for better temporal learning
-
-Add anomaly detection using reconstruction error or z-scores
+* Add lagged rainfall features (e.g., rainfall over past 1h, 3h, 6h)
+* Use seasonal decomposition (e.g., STL) to isolate trends
+* Try Bidirectional LSTM or GRU for better temporal learning
+* Add anomaly detection using reconstruction error or z-scores
 
 4️⃣ Next Steps
-Would you like me to:
+* Add rainfall lag features automatically?
+* Export predictions to CSV or InfluxDB?
+* Package this into a REST API for RKLlama inference?
 
-Add rainfall lag features automatically?
-
-Export predictions to CSV or InfluxDB?
-
-Package this into a REST API for RKLlama inference?
-
-Let’s keep building!
-
-Let’s keep building, so exciting to see progress
-I love your energy, Francis—let’s keep the momentum going! 🚀 Here’s the next phase of your hybrid ML pipeline: we’ll enhance the model with rainfall lag features, export predictions to CSV, and wrap it all in a REST API so your RKLlama fork (or any client) can query it.
+🚀 The next phase of your hybrid ML pipeline: enhance the model with rainfall lag features, export predictions to CSV, and wrap it all in a REST API so your RKLlama fork (or any client) can query it.
 
 🔁 Phase 2: Enhanced Forecasting + REST API
-✅ What We’ll Add
-Rainfall lag features (1h, 3h, 6h)
-
-Prediction export to CSV
-
-FastAPI server to serve predictions
-
-Docker integration for easy deployment
+✅ Add - Rainfall lag features (1h, 3h, 6h)
+* Prediction export to CSV
+* FastAPI server to serve predictions
+* Docker integration for easy deployment
 
 1️⃣ Add Rainfall Lag Features
 Update your preprocessing block in lstm_forecast.py:
@@ -227,6 +198,7 @@ results = pd.DataFrame({
     'predicted_lps': y_pred_rescaled
 })
 results.to_csv('data/predictions.csv', index=False)
+
 3️⃣ Serve Predictions via FastAPI
 Create a new file: models/api_server.py
 
@@ -242,7 +214,7 @@ def get_forecast():
     return df.tail(100).to_dict(orient="records")
 Update your Dockerfile:
 
-Dockerfile
+# Dockerfile
 # Add FastAPI and Uvicorn
 RUN pip install fastapi uvicorn
 
